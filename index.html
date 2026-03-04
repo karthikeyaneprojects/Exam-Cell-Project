@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance Monitoring System for Examination Using Python</title>
+    <meta name="description"
+        content="AI-assisted exam cell attendance management system for colleges and universities.">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <!-- SheetJS for Excel (.xlsx) support -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <div class="top-bar">
+        <marquee behavior="scroll" direction="left" scrollamount="5" style="display: block;">
+            <span>Have any question? +91 63812 01292, 0422-2987003-04 | office@skacas.ac.in</span>
+        </marquee>
+    </div>
+    <nav>
+        <div class="logo-area" onclick="navigateTo('home')"
+            style="cursor: pointer; display: flex; align-items: center; gap: 15px;">
+            <img src="logo.png" alt="SKACAS Logo" class="logo-img">
+            <div
+                style="color: white; font-weight: 800; font-size: 1.4rem; letter-spacing: 0.5px; text-transform: uppercase; font-family: 'Poppins', sans-serif;">
+                Smart <span style="color: var(--accent);">Attendance</span>
+            </div>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" onclick="navigateTo('home')" class="nav-item active" data-section="home">About Us</a>
+            <a href="#" onclick="navigateTo('home')" class="nav-item">Admission</a>
+            <a href="#" onclick="navigateTo('home')" class="nav-item">Academics</a>
+            <a href="#" onclick="navigateTo('home')" class="nav-item">Departments</a>
+            <a href="#" onclick="navigateTo('home')" class="nav-item">Research</a>
+            <a href="#" onclick="navigateTo('home')" class="nav-item">Exam Cell</a>
+            <a href="#" onclick="navigateTo('home')" class="nav-item">Infrastructure</a>
+            <a href="#" onclick="navigateTo('home')" class="nav-item">Placement</a>
+            <a href="#" onclick="navigateTo('info')" class="nav-item" data-section="info">Contact</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="active animate-fade">
+            <div class="hero-section">
+                <h1>Smart <span style="color: var(--accent);">Attendance</span> System</h1>
+            </div>
+            <div class="login-options">
+                <button class="login-btn" onclick="navigateTo('teacher-login')">Teachers Login</button>
+                <button class="login-btn" onclick="navigateTo('admin-login')">Admin Login</button>
+                <button class="login-btn" onclick="navigateTo('student-portal')">Students Login</button>
+            </div>
+        </section>
+        <!-- Teacher Login Gateway -->
+        <section id="teacher-login" class="animate-fade">
+            <div class="glass-card" style="max-width: 450px; margin: 80px auto; text-align: center;">
+                <button class="btn btn-outline" onclick="navigateTo('home')"
+                    style="margin-bottom: 20px; align-self: flex-start; padding: 8px 15px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back
+                </button>
+                <div style="margin-bottom: 25px;">
+                    <h2 style="color: var(--primary);">Invigilator Portal</h2>
+                    <p style="color: #64748b; font-size: 0.9rem;">Please sign in to access attendance marking.</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div style="text-align: left;">
+                        <label
+                            style="font-size: 0.8rem; font-weight: 600; color: var(--text-dark); margin-left: 5px;">Username</label>
+                        <input type="text" id="teacherUser" placeholder="Enter teacher ID or name"
+                            style="margin-top: 5px;">
+                    </div>
+                    <div style="text-align: left;">
+                        <label
+                            style="font-size: 0.8rem; font-weight: 600; color: var(--text-dark); margin-left: 5px;">Password</label>
+                        <input type="text" id="teacherPass" placeholder="Enter security password" class="masked-input"
+                            style="margin-top: 5px;">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px; background: var(--primary);"
+                        onclick="validateTeacherLogin()">
+                        Access Dashboard
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Login Gateway -->
+        <section id="admin-login" class="animate-fade">
+            <div class="glass-card" style="max-width: 450px; margin: 80px auto; text-align: center;">
+                <button class="btn btn-outline" onclick="navigateTo('home')"
+                    style="margin-bottom: 20px; align-self: flex-start; padding: 8px 15px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back
+                </button>
+                <div style="margin-bottom: 25px;">
+                    <h2 style="color: var(--primary);">Admin Portal</h2>
+                    <p style="color: #64748b; font-size: 0.9rem;">Sign in to manage examination data and reports.</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div style="text-align: left;">
+                        <label
+                            style="font-size: 0.8rem; font-weight: 600; color: var(--text-dark); margin-left: 5px;">Username</label>
+                        <input type="text" id="adminUser" placeholder="admin@skacas.ac.in" style="margin-top: 5px;">
+                    </div>
+                    <div style="text-align: left;">
+                        <label
+                            style="font-size: 0.8rem; font-weight: 600; color: var(--text-dark); margin-left: 5px;">Password</label>
+                        <input type="text" id="adminPass" placeholder="Enter admin password" class="masked-input"
+                            style="margin-top: 5px;">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px; background: var(--primary);"
+                        onclick="validateAdminLogin()">
+                        Access Admin Center
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teacher Panel Section -->
+        <section id="teacher-panel" class="animate-fade">
+            <div class="glass-card">
+                <button class="btn btn-outline" onclick="navigateTo('home')"
+                    style="margin-bottom: 20px; padding: 8px 15px; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; border-color: #cbd5e1; color: var(--text-dark);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back to Selection
+                </button>
+                <div class="header-actions">
+                    <h2>Teacher Attendance Portal</h2>
+                    <div class="search-filter-group">
+                        <input type="search" id="studentSearch" placeholder="Search by name or roll no..."
+                            oninput="filterAttendanceTable()" style="flex: 2; margin-bottom: 0;">
+                        <select id="hallFilterTeacher" onchange="renderTeacherTable()"
+                            style="flex: 1; margin-bottom: 0;">
+                            <option value="all">Select Hall</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card" style="border-right: 1px solid #eee;">
+                        <span class="stat-label">Total Students</span>
+                        <span class="stat-number" id="statsTotal">0</span>
+                    </div>
+                    <div class="stat-card" style="border-right: 1px solid #eee;">
+                        <span class="stat-label" style="color: var(--success);">Present</span>
+                        <span class="stat-number" id="statsPresent">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label" style="color: var(--danger);">Absent</span>
+                        <span class="stat-number" id="statsAbsent">0</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="attendanceTable">
+                        <thead>
+                            <tr>
+                                <th>Roll Number</th>
+                                <th>Student Name</th>
+                                <th>Hall</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceList">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="header-actions" style="margin-top: 25px;">
+                    <button class="btn btn-primary" onclick="submitAttendance()">Submit Attendance</button>
+                    <button class="btn btn-outline" onclick="resetAttendance()">Reset Marks</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel Section -->
+        <section id="admin-panel" class="animate-fade">
+            <div class="glass-card">
+                <button class="btn btn-outline" onclick="navigateTo('home')"
+                    style="margin-bottom: 20px; padding: 8px 15px; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; border-color: #cbd5e1; color: var(--text-dark);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back to Selection
+                </button>
+                <h2>Admin Control Center</h2>
+                <p>Upload the official exam schedule with student and hall allotments.</p>
+                <div style="margin: 20px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                    <button class="btn btn-primary" onclick="document.getElementById('excelInput').click()"
+                        style="background: var(--primary);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="margin-right:8px;">
+                            <path d="M7 10l5 5 5-5M12 15V3" />
+                        </svg>
+                        Choose Excel File
+                    </button>
+                    <input type="file" id="excelInput" accept=".xlsx, .xls, .csv" style="display: none;"
+                        onchange="updateFileName(event)">
+
+                    <span id="excelFileName" style="font-size: 0.9rem; color: #64748b; font-style: italic;">No file
+                        chosen</span>
+
+                    <button id="submitExcelBtn" class="btn btn-primary" onclick="handleExcelImport()"
+                        style="display: none; background: #6366f1;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="margin-right:8px;">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                        Submit & Process Data
+                    </button>
+
+                    <button class="btn btn-outline" style="color: var(--text-dark); border-color: #ccc;"
+                        onclick="navigateTo('dashboard')">View Hall-wise Dashboard</button>
+                    <button class="btn btn-danger" onclick="clearAllData()">Reset System</button>
+                </div>
+
+                <div class="table-container">
+                    <table id="adminDataTable">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Subject Code</th>
+                                <th>Hall No</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminDataList">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn btn-outline" style="margin-top: 15px;" onclick="addNewRow()">+ Add Student Entry
+                    Manually</button>
+            </div>
+        </section>
+
+        <!-- Attendance Dashboard -->
+        <section id="dashboard" class="animate-fade">
+            <div class="glass-card">
+                <button class="btn btn-outline" onclick="navigateTo('home')"
+                    style="margin-bottom: 20px; padding: 8px 15px; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; border-color: #cbd5e1; color: var(--text-dark);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back to Selection
+                </button>
+                <div class="header-actions">
+                    <h2>Hall-wise Performance Analytics</h2>
+                    <div class="header-actions" style="margin-bottom: 0; gap: 15px;">
+                        <button class="btn btn-primary" onclick="downloadPresentReport()"
+                            style="background: var(--success); border: none;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="margin-right: 5px;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                            </svg>
+                            Download Present Report
+                        </button>
+                        <button class="btn btn-primary" onclick="downloadAbsenteeReport()"
+                            style="background: var(--danger); border: none;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="margin-right: 5px;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                            </svg>
+                            Download Absentee Report
+                        </button>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <label for="hallFilterDashboard">Filter Hall:</label>
+                            <select id="hallFilterDashboard" onchange="renderDashboard()"
+                                style="min-width: 150px; margin-bottom: 0;">
+                                <option value="all">All Halls Combined</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Allocated</span>
+                        <span class="stat-number" id="dashTotal">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label" style="color: var(--success);">Total Present</span>
+                        <span class="stat-number" id="dashPresent">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label" style="color: var(--danger);">Total Absent</span>
+                        <span class="stat-number" id="dashAbsent">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Attendance Rate</span>
+                        <span class="stat-number" id="dashRate">0%</span>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-wrapper">
+                        <h3>Attendance Distribution</h3>
+                        <div id="pieChart" class="pie-chart"></div>
+                        <div class="chart-legend" style="margin-top: 15px;">
+                            <span style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width:12px; height:12px; background:var(--success); border-radius:3px;">
+                                </div> Present
+                            </span>
+                            <span style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width:12px; height:12px; background:var(--danger); border-radius:3px;">
+                                </div> Absent
+                            </span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <h3>Status Comparison</h3>
+                        <div class="bar-chart" id="barChart">
+                            <div class="bar" id="barPresent" style="height: 0%; background: var(--success);"><span
+                                    class="bar-label">Present</span></div>
+                            <div class="bar" id="barAbsent" style="height: 0%; background: var(--danger);"><span
+                                    class="bar-label">Absent</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-table-v" style="margin-top: 40px;">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Hall-wise Summary Overview</h3>
+                    <div class="table-container">
+                        <table style="min-width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Hall Name</th>
+                                    <th>Total Allocated</th>
+                                    <th>Present</th>
+                                    <th>Absent</th>
+                                    <th>Attendance %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hallSummaryList">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Portal Section -->
+        <section id="student-portal" class="animate-fade">
+            <div class="glass-card" style="max-width: 600px; margin: 40px auto;">
+                <button class="btn btn-outline" onclick="navigateTo('home')"
+                    style="margin-bottom: 20px; padding: 8px 15px; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; border-color: #cbd5e1; color: var(--text-dark);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back to Selection
+                </button>
+                <div class="header-actions">
+                    <h2 style="color: var(--primary);">Student Hall Finder</h2>
+                    <p style="color: #64748b;">Enter your Roll Number to find your examination hall.</p>
+                </div>
+
+                <div class="search-filter-group" style="margin-bottom: 30px; max-width: none;">
+                    <input type="text" id="studentRollSearch" placeholder="Enter Roll Number (e.g. 23BCA001)"
+                        style="flex: 1; margin-bottom: 0;">
+                    <button class="btn btn-primary" onclick="searchStudentHall()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="margin-right: 5px;">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                        Search
+                    </button>
+                </div>
+
+                <div id="studentResult" style="display: none;">
+                    <div
+                        style="background: #f1f5f9; border-radius: 15px; padding: 25px; border: 1px solid #e2e8f0; animation: fadeIn 0.5s ease;">
+                        <h3
+                            style="margin-bottom: 20px; color: var(--primary); text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
+                            Allotment Details</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px; align-items: center;">
+                            <span style="font-weight: 600; color: #64748b;">Student Name:</span>
+                            <span id="resName"
+                                style="color: var(--primary); font-weight: 700; font-size: 1.1rem;">-</span>
+
+                            <span style="font-weight: 600; color: #64748b;">Roll Number:</span>
+                            <span id="resRoll" style="font-weight: 600;">-</span>
+
+                            <span style="font-weight: 600; color: #64748b;">Subject:</span>
+                            <span id="resSubject">-</span>
+
+                            <span style="font-weight: 600; color: #64748b; font-size: 1.1rem;">Assigned Hall:</span>
+                            <div
+                                style="background: var(--success); color: white; padding: 10px 20px; border-radius: 8px; text-align: center; font-weight: 800; font-size: 1.4rem; box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);">
+                                <span id="resHall">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="studentNotFound"
+                    style="display: none; text-align: center; padding: 30px; background: #fff1f2; border-radius: 15px; border: 1px solid #fecdd3; color: var(--danger); animation: fadeIn 0.5s ease;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="margin-bottom: 10px;">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                    <p style="font-weight: 600;">No student found with this Roll Number.</p>
+                    <p style="font-size: 0.9rem;">Please check for any typos and search again.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exam Data Manager -->
+        <section id="data-manager" class="animate-fade">
+            <div class="glass-card">
+                <button class="btn btn-outline" onclick="navigateTo('home')"
+                    style="margin-bottom: 20px; padding: 8px 15px; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; border-color: #cbd5e1; color: var(--text-dark);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back to Selection
+                </button>
+                <h2>Exam Data Manager</h2>
+                <p>Advanced editing for exam configuration.</p>
+                <div id="managerContent">
+                    <!-- Similar to Admin but more focused on bulk edits -->
+                    <p>Use the Admin Panel for primary data entry. This section provides bulk actions and system
+                        maintenance.</p>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-danger" onclick="prepareNextExam()">Prepare for Next Exam (Clear
+                            Attendance Only)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section id="info" class="animate-fade">
+            <div class="glass-card">
+                <button class="btn btn-outline" onclick="navigateTo('home')"
+                    style="margin-bottom: 20px; padding: 8px 15px; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; border-color: #cbd5e1; color: var(--text-dark);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back to Selection
+                </button>
+                <h2>Contact Information</h2>
+                <div style="margin-top: 20px;">
+                    <p><strong>Phone:</strong> +91 63812 01292, 0422-2987003</p>
+                    <p><strong>Email:</strong> office@skacas.ac.in</p>
+                    <p><strong>Address:</strong> Sri Krishna Adithya College of Arts and Science, Coimbatore, Tamil
+                        Nadu.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: var(--primary); color: white; padding: 12px 0; border-top: 3px solid var(--accent);">
+        <marquee behavior="scroll" direction="left" scrollamount="7"
+            style="font-weight: 600; font-size: 0.95rem; letter-spacing: 0.5px;">
+            © all rights reserved by Karthikeyan E @ karthikeyaneswaran2006@gmail.com
+        </marquee>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
